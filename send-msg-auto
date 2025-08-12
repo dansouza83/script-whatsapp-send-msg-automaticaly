@@ -1,0 +1,44 @@
+// Texto da mensagem
+const mensagem = "Essa é a minha mensagem automática!";
+// Intervalo entre envios (ms)
+const intervalo = 300;
+
+function enviarMensagem() {
+    const main = document.querySelector("#main");
+    const textarea = main?.querySelector(`div[contenteditable="true"]`);
+
+    if (!textarea) {
+        console.error("Nenhuma conversa aberta.");
+        return;
+    }
+
+    // Foca no campo de digitação
+    textarea.focus();
+
+    // Define o texto e dispara evento para o React detectar
+    textarea.textContent = mensagem;
+    textarea.dispatchEvent(new InputEvent("input", {
+        bubbles: true,
+        cancelable: true,
+        inputType: "insertText",
+        data: mensagem
+    }));
+
+    // Simula pressionar Enter (keydown, keypress, keyup)
+    ["keydown", "keypress", "keyup"].forEach(evtType => {
+        textarea.dispatchEvent(new KeyboardEvent(evtType, {
+            bubbles: true,
+            cancelable: true,
+            key: "Enter",
+            code: "Enter",
+            keyCode: 13,
+            which: 13
+        }));
+    });
+
+    // Chama novamente após o intervalo
+    setTimeout(enviarMensagem, intervalo);
+}
+
+// Inicia o loop
+enviarMensagem();
